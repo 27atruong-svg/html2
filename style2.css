@@ -1,0 +1,173 @@
+/* Import an elegant Serif font for the branding */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Inter:wght@400;500;800&display=swap');
+
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* Subtle glowing gradient using your pastel pink */
+    background: radial-gradient(circle at 50% 0%, #fff4f6, #ffe4e8);
+    color: #702963; 
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* --- ANIMATIONS --- */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.container {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 0 40px;
+    /* Applies the smooth entrance animation */
+    animation: fadeUp 0.8s ease-out forwards;
+}
+
+/* --- HEADER & NAVIGATION --- */
+header {
+    padding: 60px 0 40px 0;
+    text-align: center;
+}
+
+h1 {
+    /* Using the new elegant font */
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 900; 
+    font-style: italic;
+    letter-spacing: -1px;
+    color: #702963; 
+    margin-bottom: 30px;
+    text-shadow: 3px 3px 0px rgba(112, 41, 99, 0.1); /* Soft text shadow */
+}
+
+nav {
+    border-top: 2px dashed #702963; /* Changed to dashed for a creative touch */
+    border-bottom: 2px dashed #702963;
+    padding: 15px 0;
+    display: flex;
+    justify-content: center;
+    gap: 15px; /* Better spacing control */
+}
+
+nav a {
+    color: #702963;
+    text-decoration: none;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 10px 25px;
+    border-radius: 30px; /* Smooth pill shape */
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); /* Bouncier transition */
+}
+
+/* Creative Menu Hover */
+nav a:hover {
+    background-color: #702963; 
+    color: #ffe4e8; 
+    transform: translateY(-3px); /* Lifts the button slightly */
+    box-shadow: 0px 5px 15px rgba(112, 41, 99, 0.3);
+}
+
+/* --- GALLERY LAYOUT (Flexbox Columns) --- */
+.gallery {
+    display: flex;
+    flex-direction: row;
+    gap: 30px; 
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.gallery-col {
+    display: flex;
+    flex-direction: column;
+    gap: 30px; 
+    flex: 1;
+    max-width: 500px;
+}
+
+/* --- IMAGE STYLING --- */
+.gallery img, .about-content img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 10px solid #ffffff; /* Slightly thicker border like a polaroid */
+    border-radius: 4px; /* Softens the sharp corners just a bit */
+    box-shadow: 12px 12px 0px #702963; /* Your signature block shadow */
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Specific fix for the Flag (p2) height */
+.img-p2 {
+    height: 100%; 
+    min-height: 480px; 
+    object-fit: cover;
+}
+
+/* Hover Effect for Images */
+.gallery img:hover, .about-content img:hover {
+    transform: scale(1.03) rotate(-1deg); /* Slight tilt for a playful feel */
+    box-shadow: 18px 18px 0px #ff69b4; /* Pops out with hot pink */
+    z-index: 10;
+}
+
+/* --- ABOUT SECTION --- */
+.about-content {
+    display: flex;
+    flex-direction: row; 
+    align-items: center; 
+    justify-content: center; 
+    gap: 60px; 
+    text-align: left; 
+    margin-top: 50px;
+    background: #ffffff; /* Puts the about text in a clean white card */
+    padding: 50px;
+    border-radius: 10px;
+    box-shadow: 10px 10px 0px rgba(112, 41, 99, 0.1);
+}
+
+.about-content img {
+    max-width: 280px; 
+    flex-shrink: 0; 
+}
+
+.about-content p {
+    font-size: 1.3rem;
+    font-weight: 500;
+    max-width: 500px; 
+    color: #702963;
+    margin: 0;
+    line-height: 1.8; /* Makes the text breathe more */
+}
+
+/* --- MOBILE RESPONSIVE --- */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.8rem;
+    }
+    nav {
+        flex-wrap: wrap;
+    }
+    .gallery {
+        flex-direction: column;
+    }
+    .about-content {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px;
+    }
+}
